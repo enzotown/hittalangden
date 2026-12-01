@@ -54,10 +54,6 @@
     var spela = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () { if (!varaEgna) horde = true; return spela.apply(this, arguments); };
   }
-  if (window.speechSynthesis && speechSynthesis.speak) {
-    var sag = speechSynthesis.speak;
-    speechSynthesis.speak = function () { if (!varaEgna) horde = true; return sag.apply(this, arguments); };
-  }
 
   /* --- ljudet ----------------------------------------------------------- */
   function ton(f, dur, typ, vol, forsink, glidTill) {

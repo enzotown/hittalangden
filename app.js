@@ -108,21 +108,10 @@
   function pet() { tone(880, 0.05, 0.03, 'sine'); }
 
   function say(text, avbryt) {
-    if (window.__rost && window.__rost(text, avbryt)) return;
-    if (!('speechSynthesis' in window)) return;
-    try {
-      if (avbryt) window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'sv-SE';
-      u.rate = 0.9;
-      u.pitch = 1.05;
-      var r = (window.speechSynthesis.getVoices() || []).filter(function (v) {
-        return /sv[-_]SE/i.test(v.lang) || /swedish|svenska/i.test(v.name);
-      })[0];
-      if (r) u.voice = r;
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* tyst */ }
-  }
+  /* rösten är en inspelad mp3-fil (Shipholm TTS) – saknas den är appen tyst */
+  if (!text) return;
+  if (window.__rost && window.__rost(text)) return;
+}
 
   function efter(ms, fn) { G.timers.push({ t: ms / 1000, fn: fn }); }
 
@@ -458,7 +447,7 @@
 
   function stjarnrad() {
     var r = clamp(9 * L.s, 6, 12);
-    var gap = r * 2.5;
+    var gap = r * 3.0;
     var x0 = W - L.m - r - 3 * gap;
     for (var i = 0; i < 4; i++) {
       star(x0 + i * gap + r, L.m + r + 2, r, i < G.stjarnor ? COL.star : 'rgba(255,255,255,.55)',

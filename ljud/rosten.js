@@ -88,7 +88,7 @@
   };
 
   /* Flera meningar i rad (t.ex. två halvor av samma besked): spelas efter varandra.
-     Returnerar false om någon mening saknar fil, så appen kan använda talsyntes. */
+     Returnerar false om någon mening saknar fil, så appen är tyst i stället. */
   window.__rostFler = function (texter) {
     if (!texter || !texter.length) return false;
     for (var i = 0; i < texter.length; i++) {
