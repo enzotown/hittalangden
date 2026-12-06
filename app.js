@@ -17,6 +17,9 @@
 (function () {
   'use strict';
 
+  // Skolappar's snippet (kotten.js from skolappar.org) counts rounds for class mode; nothing else is sent
+  const report = (name, value) => window.skolappar?.event(name, value);
+
   var cv = document.getElementById('c');
   var ctx = cv.getContext('2d');
   var errs = [];
@@ -68,7 +71,7 @@
   };
   var G = {
     fas: 'intro', ri: 0, jmf: null, forsok: 0, glow: 0,
-    stjarnor: 0, tid: 0, saidT: -1,
+    stjarnor: 0, tid: 0, saidT: -1, forsta: 0,
     timers: [], gnistor: [], shelfHits: [], festHits: [], hits: []
   };
 
@@ -782,7 +785,8 @@
   function startSpel() {
     G.fas = 'spel'; G.ri = 0;
     G.jmf = null; G.forsok = 0; G.glow = 0;
-    G.stjarnor = 0; G.tid = 0; G.saidT = -1;
+    G.stjarnor = 0; G.tid = 0; G.saidT = -1; G.forsta = 0;
+    report('round_start');   // a round = the four lengths, up to the party
     layout();
     say(fraga(), true);
   }
@@ -803,6 +807,7 @@
     var sak = SAKER[G.jmf.id];
     if (ok) {
       G.fas = 'klar';
+      if (G.forsok === 0) G.forsta++;
       G.stjarnor = Math.min(4, G.stjarnor + 1);
       pling();
       burst(L.x0 + mal() * L.bw, L.cmpBottom - sak.hb * L.bw * 0.4, 12);
@@ -811,6 +816,7 @@
     } else {
       nej();
       G.forsok++;
+      report('hint');   // the wrong length: the child looks again
       say(ORD_STOR[sak.n] + ' klossar. Leta vidare!', true);
       if (G.forsok >= 2) {
         G.glow = 1;
@@ -833,6 +839,7 @@
     if (G.ri >= RUNDOR.length) {
       G.ri = RUNDOR.length - 1;
       G.fas = 'fest';
+      report('round_done', Math.round(100 * G.forsta / RUNDOR.length));
       layout();
       fanfar();
       burst(W / 2, H * 0.4, 26);
